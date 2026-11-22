@@ -1,8 +1,5 @@
 import time
-from poly_gcd import (
-    polyMod,
-    polyMul
-    )
+from polynomials.poly_gcd import polyMod, polyMul
 
 def polyFastPow(base: list[int], exp: int, f_mod: list[int], p: int) -> list[int]:
     """

@@ -4,13 +4,11 @@
 
 2 критерий: если ранг равен степень многочлена - 1) 
 """
-import numpy as np
 import secrets
-from poly_fast_pow import polyFastPow
-from gcd import (
-    polyTrim,
-    polyGCD
-    )
+import numpy as np
+from polynomials.poly_gcd import polyTrim, polyGCD
+from polynomials.poly_fast_pow import polyFastPow
+from gauss import execGaussMethod
 
 def polyIrreducibleSearch(p: int, n: int) -> list[int]:
     """
@@ -42,12 +40,10 @@ def polyIrreducibleSearch(p: int, n: int) -> list[int]:
         if len(gcd) > 1:  # НОД != 1, есть кратные корни
             continue
 
-        return f
         # ВТОРОЙ КРИТЕРИЙ
-        # 2. Полная проверка неприводимости (тест Рабина)
-        # if isIrreducible(f, p, n):
-        #     print(f"Найден неприводимый многочлен: {f}")
-        #     return f
+        if isIrreducible(f, p):
+            print(f"Найден неприводимый многочлен: {f}")
+            return f
 
 def polyDerivative(f: list[int], p: int) -> list[int]:
     """
@@ -74,32 +70,50 @@ def polyDerivative(f: list[int], p: int) -> list[int]:
 
     return f_derivative
 
-
-
-def getRankMatrix(f: list[int], f_mod: list[int], p: int):
+# ===МАТРИЧНЫЕ ПРЕОБРАЗОВАНИЯ (ВТОРОЙ КРИТЕРИЙ)===
+def isIrreducible(f: list[int], p: int) -> bool:
     """
-    f: list[int] - кандидат на неприводимый многочлен;
-    f_mod: list[int] - многочлен (модуль);
-    p: int - характеристика поля.
+    Второй критерий: rank(Q - I) == n - 1  =>  f неприводим.
+    Предполагается, что первый критерий пройден.
+
+    f: list[int] - многочлен степени n;
+    p: int - модуль (простое число).
     """
-    n: int = len(f) # степень многочлена
-    matrix = np.zeros(shape=(n, n), dtype=int)
+    n = len(f) - 1
 
-    for i in range(1, n):
-        elem = polyFastPow(base=f, exp=i, f=f_mod, p=p)
-        matrix[i - 1] = elem
+    # строки матрицы: x^(i*p) mod f, дополненные нулями до длины n
+    Q: list[list[int]] = []
+    for i in range(n):
+        row = polyFastPow(base=[0, 1], exp=i * p, f_mod=f, p=p)
+        Q.append(row + [0] * (n - len(row)))
 
-    return matrix
+    # M = Q - I (по модулю p)
+    M: list[list[int]] = [
+        [(Q[i][j] - int(i == j)) % p for j in range(n)]
+        for i in range(n)
+    ]
+
+    # b - нулевой вектор: система всегда совместна, исключение не возникнет
+    E: np.ndarray = execGaussMethod(A=M, b=[0] * n, mod=p)
+
+    # ранг = число строк, в которых осталась ненулевая часть A
+    rank = int(np.count_nonzero(np.any(E[:, :-1] != 0, axis=1)))
+
+    return rank == n - 1
 
 
+if __name__ == "__main__":
+    p = 5
+    n = 5
 
+    f = polyIrreducibleSearch(p=p, n=n)
+    print("Неприводимый многочлен:", f)
+    n = 5
+    p = 5
 
-n = 5
-p = 5
+# f = polyIrreducibleSearch(n=n, p=p)
+# print(f)
+# f_mod = [1, 0, 1]
+# res = getRankMatrix(f=f, f_mod=f_mod, p=p)
 
-f = polyIrreducibleSearch(n=n, p=p)
-print(f)
-f_mod = [1, 0, 1]
-res = getRankMatrix(f=f, f_mod=f_mod, p=p)
-
-print(res)
+# print(res)
