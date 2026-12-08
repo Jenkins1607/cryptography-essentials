@@ -48,7 +48,3 @@ def fastPow(base: int, exp: int, mod: int):
         current_exp >>= 1
 
     return result 
-
-
-[128, 64, 32, 16, 8, 4, 2, 1]
-[1, 1, 0, 0, 1, 1, 1, 1]
