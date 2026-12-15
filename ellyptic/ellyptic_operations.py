@@ -173,34 +173,3 @@ class EllypticOperations():
         
         return len(points), points
     
-if __name__ == '__main__':
-    ops = EllypticOperations()
-    p = 17
-    # Проверка на Задаче 1 из файла (p = 17, y^2 + 5xy - 7y = x^3 + 5x^2 - 4x + 6):
-    A, B = ops.to_canonical_gf(a1=5, a2=5, a3=-7, a4=-4, a6=6, p=p)
-    print(f"Y^2 = X^3 + {A}X + {B}")  # Выведет: Y^2 = X^3 + 16X + 3 (совпадает с ответом в файле!)
-    print("Несингулярная:", ops.is_nonsingular(A, B, p))  # True
-    count, pts = ops.find_points_gf(A, B, p)
-    print(f"Количество точек: {count}")  # 15
-    print("Точки:", pts)
-    # Проверка Задачи 3: кривая y^2 = x^3 + 16x + 3 над GF(17)
-    pt, max_ord = ops.find_max_order_element(A=16, B=3, p=17)
-    print(f"Задача 3 -> Элемент наибольшего порядка: {pt}, его порядок: {max_ord}")
-
-    # === ЗАДАЧА 4 ===
-    # a = t^3 + t^2 + 1 = 0b00001101 = 13
-    # b = t^2 + t = 0b00000110 = 6
-    a_gf2 = 0b1101   # t^3 + t^2 + 1
-    b_gf2 = 0b0110   # t^2 + t
-    
-    print(f"\n{'='*50}")
-    print("ЗАДАЧА 4: Кривая над GF(2^8)")
-    print(f"{'='*50}")
-    print(f"a = {a_gf2} (t^3+t^2+1)")
-    print(f"b = {b_gf2} (t^2+t)")
-    
-    nonsing = ops.is_nonsingular_char2(a_gf2, b_gf2)
-    print(f"Несингулярная: {nonsing}")
-    
-    count, pts = ops.find_points_gf2_8(a_gf2, b_gf2)
-    print(f"Количество точек: {count}")
