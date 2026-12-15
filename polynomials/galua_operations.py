@@ -59,7 +59,9 @@ class GaluaOperations():
 
         if f_mod is not None:
             result = self.polyMod(a=result, b=f_mod, p=p)
-
+        
+        result = self.polyTrim(result)
+        
         return result
 
     def polySub(self, a: list[int], b: list[int], p: int) -> list[int]:
@@ -90,7 +92,8 @@ class GaluaOperations():
 
         for i in range(LEN_F1):
             for j in range(LEN_F2):
-                product[i + j] += (f1[i] * f2[j]) % p
+                product[i + j] = (product[i + j] + f1[i] * f2[j]) % p
+
         
         product = self.polyTrim(product)
         # берем результат по модулю многочлена f_mod

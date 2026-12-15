@@ -25,7 +25,6 @@ class IrreducibleSearch():
         f = galuaOps.polyTrim(f)
         n = len(f) - 1  # степень многочлена
         
-        print(f"Характеристический многочлен: {f}")
         print(f"Степень: {n}")
         print(f"Поле: GF({p})\n")
 
@@ -34,12 +33,10 @@ class IrreducibleSearch():
         
         if self.isIrreducible(f, p) and gcd == 1:
             print(f"Многочлен НЕПРИВОДИМ над GF({p})")
-            print("Можно переходить к Пунктам 3-5 (поиск корней, период, явная формула)")
             return True
         else:
             print(f"Многочлен ПРИВОДИМ над GF({p})")
             print("Нужно найти корень перебором элементов GF(p)")
-            print("Пункты 3-5 делать не нужно")
             return False
 
     def polyIrreducibleSearch(self, p: int, n: int) -> list[int]:

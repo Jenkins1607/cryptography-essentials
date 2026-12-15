@@ -33,17 +33,18 @@ class MatrixOperations:
         return mult
 
     def mat_pow(self, A: np.ndarray, exp: int, p: int) -> np.ndarray:
-        k = len(A)
+        k = A.shape[0]
         result = np.eye(k, dtype=np.int64)
-        base = A.copy()
+        base = np.asarray(A, dtype=np.int64) % p
 
         while exp > 0:
-            if exp % 2 == 1:
-                result = self.mult_matrix(result, base, p, verbose=False)
-            base = self.mult_matrix(base, base, p, verbose=False)
-            exp //= 2
+            if exp & 1:
+                result = (result @ base) % p
+            base = (base @ base) % p
+            exp >>= 1
 
         return result
+
 
     def is_identity(self, M: list[list[int]]) -> bool:
         """Проверяет, является ли матрица единичной."""
