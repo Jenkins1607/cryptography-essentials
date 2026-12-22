@@ -22,3 +22,11 @@ class UI:
     def gf2_params(a: int, b: int):
         print(f"a = {a} (t^3+t^2+1)")
         print(f"b = {b} (t^2+t)")
+
+    @staticmethod
+    def error(msg: str):
+        print(f"\nError: {msg}")
+
+    @staticmethod
+    def success(msg: str):
+        print(f"\nGood Job: {msg}")

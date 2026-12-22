@@ -5,7 +5,7 @@ from UI.UI_miller_rabin import UImiller_rabin
 
 _RND = gmpy2.random_state(secrets.randbits(128))
 
-def execMillerRabin(n: int, k: int = 15, verbose: bool = True) -> bool:
+def execMillerRabin(n: int, k: int = 15, verbose: bool = False) -> bool:
     """
     True  - число ВЕРОЯТНО простое
     False - число ТОЧНО составное

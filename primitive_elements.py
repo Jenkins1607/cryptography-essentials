@@ -12,7 +12,7 @@ from UI.UI_primitives import UIprimitives
 _RND = gmpy2.random_state(secrets.randbits(128))
 BIG_PRIME_PRODUCT = math.prod(FIRST_PRIMES)  
 
-def generateSafePrimeTwist(bits: int) -> tuple[int, int]:
+def generateSafePrimeTwist(bits: int, verbose: bool = False) -> tuple[int, int]:
     """
     Возвращает пару простых чисел (p, q), где p = 2q + 1.
     bits: int - размер числа (в битах) для генерации
@@ -31,22 +31,31 @@ def generateSafePrimeTwist(bits: int) -> tuple[int, int]:
         UIprimitives.progessBar(attempts)
 
         q = _randbits(bits) | bit_mask
-        p = (q << 1) | 1
+        # p = (q << 1) | 1
 
         check_1 = (q not in FIRST_PRIMES and gmpy2.gcd(q, BIG_PRIME_PRODUCT) > 1)
-        check_2 = (p not in FIRST_PRIMES and gmpy2.gcd(p, BIG_PRIME_PRODUCT) > 1)
+        # check_2 = (p not in FIRST_PRIMES and gmpy2.gcd(p, BIG_PRIME_PRODUCT) > 1)
 
-        if check_1 or check_2:
+        # if check_1 or check_2:
+        #     continue
+        if check_1:
             continue
-        
-        # фильтруем
-        if not _execMillerRabin(q, k=1, verbose=False): continue
-        if not _execMillerRabin(p, k=1, verbose=False): continue
 
-        if execMillerRabin(q, k=15, verbose=False) and execMillerRabin(p, k=15, verbose=False):
+        # фильтруем
+        if not _execMillerRabin(q, k=1): continue
+        # if not _execMillerRabin(p, k=1): continue
+
+        # if execMillerRabin(q, k=15) and execMillerRabin(p, k=15):
+        #     end = time.time()
+        #     if verbose:
+        #         UIprimitives.SPT(attempts, start, end, p, q)
+        #     return p, q
+
+        if execMillerRabin(q, k=15):
             end = time.time()
-            UIprimitives.SPT(attempts, start, end, p, q)
-            return p, q
+            # if verbose:
+                # UIprimitives.SPT(attempts, start, end, p, q)
+            return q
 
 
 def getMinPrimitiveNumber(p: int, q: int) -> int:

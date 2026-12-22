@@ -1,7 +1,6 @@
 """RSA: шифрование и расшифрование ФИО с использованием безопасных простых чисел."""
 
 import math
-from ellyptic.UI import UI
 from primitive_elements import generateSafePrimeTwist
 
 
@@ -54,9 +53,14 @@ class RSA:
 
     def gen_keys(self, bits: int):
         """Генерация пары ключей через безопасные простые числа."""
-        p, q = generateSafePrimeTwist(bits // 2)
+        p = generateSafePrimeTwist(bits, verbose=True)
+        q = generateSafePrimeTwist(bits, verbose=True)
+
         n = p * q
         phi = (p - 1) * (q - 1)
+
+        print(f"p = {p}")
+        print(f"q = {q}")
 
         if math.gcd(self.e, phi) != 1:
             raise ValueError(f"e={self.e} не взаимно просто с φ(n)")
